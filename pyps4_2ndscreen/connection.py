@@ -8,7 +8,6 @@ import socket
 import time
 from typing import Optional, Union, cast
 
-from async_timeout import timeout
 from construct import Bytes, Const, Container, Int32ul, Padding, Struct
 from Cryptodome.Cipher import AES, PKCS1_OAEP
 from Cryptodome.PublicKey import RSA
@@ -559,7 +558,7 @@ class TCPProtocol(asyncio.Protocol):
         :param args: Tuple of args to pass
         """
         self._last_activity = time.time()
-        async with timeout(TIMEOUT):
+        async with asyncio.timeout(TIMEOUT):
             try:
                 _LOGGER.debug("Task queued: %s", task_name)
                 await self.task_available.wait()
